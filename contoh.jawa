@@ -1,0 +1,100 @@
+// ================================================
+// Contoh Program Bahasa Jawa
+// Kompiler Mini Bahasa Jawa v1.0
+// ================================================
+
+/*
+   Program iki nampilno fitur lengkap
+   saka Kompiler Mini Bahasa Jawa
+*/
+
+// === FUNGSI DASAR ===
+
+// Ngitung faktorial sacara rekursif
+gawe faktorial(n) {
+    yen (n <= 1) {
+        bali 1;
+    }
+    bali n * faktorial(n - 1);
+}
+
+// Ngitung bilangan Fibonacci
+gawe fibonacci(n) {
+    yen (n <= 1) {
+        bali n;
+    }
+    bali fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+// Ngecek bilangan prima
+gawe cek_prima(n) {
+    yen (n < 2) {
+        bali salah;
+    }
+    angka i = 2;
+    nalika (i * i <= n) {
+        yen (n % i == 0) {
+            bali salah;
+        }
+        i = i + 1;
+    }
+    bali bener;
+}
+
+// === PROGRAM UTAMA ===
+
+tampilno("==============================");
+tampilno("  PROGRAM BAHASA JAWA");
+tampilno("==============================");
+
+// Deklarasi variabel
+tulisan jeneng = "Kompiler Jawa";
+angka versi = 1;
+desimal akurasi = 99.9;
+
+tampilno("Jeneng:", jeneng);
+tampilno("Versi:", versi);
+tampilno("Akurasi:", akurasi, "%");
+
+// Test faktorial
+tampilno("\n--- Faktorial ---");
+angka i = 1;
+nalika (i <= 8) {
+    tampilno(i, "! =", faktorial(i));
+    i = i + 1;
+}
+
+// Test Fibonacci
+tampilno("\n--- Fibonacci ---");
+angka j = 0;
+nalika (j < 12) {
+    tampilno("F(", j, ") =", fibonacci(j));
+    j = j + 1;
+}
+
+// Test prima
+tampilno("\n--- Bilangan Prima nganti 50 ---");
+angka k = 2;
+nalika (k <= 50) {
+    yen (cek_prima(k)) {
+        tampilno(k, "yaiku bilangan prima");
+    }
+    k = k + 1;
+}
+
+// Kondisi nesting
+tampilno("\n--- Klasifikasi Angka ---");
+angka nilai = 75;
+yen (nilai >= 90) {
+    tampilno("Nilai:", nilai, "-> Apik Banget (A)");
+} nanging_yen (nilai >= 80) {
+    tampilno("Nilai:", nilai, "-> Apik (B)");
+} nanging_yen (nilai >= 70) {
+    tampilno("Nilai:", nilai, "-> Cukup (C)");
+} nanging_yen (nilai >= 60) {
+    tampilno("Nilai:", nilai, "-> Kurang (D)");
+} liyane {
+    tampilno("Nilai:", nilai, "-> Ora Lulus (E)");
+}
+
+tampilno("\n✓ Program Rampung!");
